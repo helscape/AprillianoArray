@@ -1,0 +1,10 @@
+# Compiled binaries
+bench
+cses1737
+cses1737_bench
+*.out
+*.o
+*.dSYM/
+
+# OS metadata
+.DS_Store
