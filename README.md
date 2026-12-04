@@ -60,14 +60,14 @@ uint32_t ref;
 
 | Operation | Time Complexity | Notes |
 | :--- | :--- | :--- |
-| Fill ctor (`n`, `val`) | $O(N)$ handle writes, $O(1)$ `T` ctor | Requires $N \le \text{UINT32\_MAX}$. |
+| Fill ctor (`n`, `val`) | $O(N)$ handle writes, $O(1)$ `T` ctor | Requires $N \le$ `UINT32_MAX`. |
 | `operator[](i)`, `share_count(i)` | $O(1)$ | Two array lookups (`pool[idx[i]]`). |
 | `copy_slot`, `push_back_ref`, `pop_back` | $O(1)$ | `push_back_ref` is $O(1)$ amortized on `idx` growth. |
 | `modify(i, fn)`, `get_mut(i)`, `set(i, v)` | $O(1)$ amortized (+ copy of `T` if `ref > 1`) | In-place when uniquely owned (`ref == 1`). |
 | `push_back`, `emplace_back` | $O(1)$ amortized | Reuses `free_head` before growing `pool`. |
-| `count(x)` | $O(\|pool\|)$ | Sums `n.ref` across matching live nodes; scans dead slots until compacted. |
-| `shrink_to_fit()` | $O(\|pool\| + N)$ | Compacts dead slots and remaps `idx`. |
-| **Space** | $O(N \cdot 4\text{B} + \|pool\| \cdot \text{sizeof(Node)})$ | `sizeof(Node)` includes `ref` and tail padding. |
+| `count(x)` | $O(\lvert\text{pool}\rvert)$ | Sums `n.ref` across matching live nodes; scans dead slots until compacted. |
+| `shrink_to_fit()` | $O(\lvert\text{pool}\rvert + N)$ | Compacts dead slots and remaps `idx`. |
+| **Space** | $O(N \cdot 4\text{B} + \lvert\text{pool}\rvert \cdot \text{sizeof(Node)})$ | `sizeof(Node)` includes `ref` and tail padding. |
 
 **Type and usage contracts:**
 - `T` must satisfy `std::is_nothrow_destructible_v<T>` and (`std::is_nothrow_move_constructible_v<T>` or `std::is_copy_constructible_v<T>`), enforced via `static_assert`.
